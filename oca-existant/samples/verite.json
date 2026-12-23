@@ -1,0 +1,27 @@
+[
+ {
+  "fichier": "app.py",
+  "cwe": "CWE-89",
+  "ligne": 14
+ },
+ {
+  "fichier": "app.py",
+  "cwe": "CWE-78",
+  "ligne": 19
+ },
+ {
+  "fichier": "app.py",
+  "cwe": "CWE-95",
+  "ligne": 23
+ },
+ {
+  "fichier": "app.py",
+  "cwe": "CWE-502",
+  "ligne": 27
+ },
+ {
+  "fichier": "app.py",
+  "cwe": "CWE-327",
+  "ligne": 31
+ }
+]

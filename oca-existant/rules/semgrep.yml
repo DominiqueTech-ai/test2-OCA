@@ -1,0 +1,40 @@
+rules:
+  - id: injection-sql
+    languages: [python]
+    severity: ERROR
+    message: Requête SQL construite dynamiquement
+    metadata: {cwe: "CWE-89"}
+    pattern-either:
+      - pattern: $C.execute($A + $B)
+      - pattern: $C.execute("..." % $X)
+      - pattern: $C.execute(f"...{$X}...")
+  - id: injection-commande
+    languages: [python]
+    severity: ERROR
+    message: Commande système exécutée via un shell
+    metadata: {cwe: "CWE-78"}
+    pattern-either:
+      - pattern: os.system($X + $Y)
+      - pattern: subprocess.$F(..., shell=True, ...)
+  - id: eval-dynamique
+    languages: [python]
+    severity: ERROR
+    message: eval sur une donnée variable
+    metadata: {cwe: "CWE-95"}
+    patterns:
+      - pattern: eval($X)
+      - pattern-not: eval("...")
+  - id: deserialisation
+    languages: [python]
+    severity: WARNING
+    message: Désérialisation pickle non sûre
+    metadata: {cwe: "CWE-502"}
+    pattern: pickle.loads(...)
+  - id: hachage-faible
+    languages: [python]
+    severity: WARNING
+    message: Algorithme de hachage faible
+    metadata: {cwe: "CWE-327"}
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
